@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agende sua reunião · Life Check Out</title>
+<meta name="description" content="Escolha com quem quer conversar, Dione Masella ou Paulo Freitas, e marque o horário da sua primeira reunião do Life Check Out.">
+<meta name="robots" content="noindex, follow">
+<style>
+:root{--verde:#0b3b2b;--verde-2:#09331d;--ouro:#c9a24a;--creme:#f6f1e6;--creme-2:#efe6d2;--texto:#24342d;--cinza:#6a7671;--linha:#d9ccb0;
+--serif:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--texto);background:var(--creme);line-height:1.6;font-size:17px}
+header{background:var(--verde-2);color:#efe8d8;text-align:center;padding:26px 20px}
+header a{color:#efe8d8;text-decoration:none;font-family:var(--serif);letter-spacing:.18em;font-size:20px}
+main{max-width:980px;margin:0 auto;padding:40px 22px 60px;text-align:center}
+h1{font-family:var(--serif);color:var(--verde);font-size:40px;line-height:1.15}
+.lead{color:var(--cinza);margin:10px auto 30px;max-width:620px}
+.pessoas{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto}
+.pessoa{background:#fff;border:1px solid var(--linha);padding:20px 14px;cursor:pointer;font:inherit;color:inherit}
+.pessoa img{width:110px;height:110px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid var(--ouro)}
+.pessoa h2{font-family:var(--serif);color:var(--verde);font-size:24px;margin-top:8px}
+.pessoa span{font-size:14px;color:var(--cinza)}
+.pessoa[aria-pressed="true"]{border:2px solid var(--ouro);box-shadow:0 0 0 4px rgba(201,162,74,.15)}
+#agenda{margin-top:30px;display:none}
+#agenda iframe{width:100%;height:720px;border:1px solid var(--linha);background:#fff}
+.abrir{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--verde);border-bottom:1px solid var(--ouro);text-decoration:none}
+.aviso{margin-top:14px;font-size:14px;color:var(--cinza)}
+.botao{display:inline-block;background:var(--ouro);color:#fff;text-decoration:none;font-weight:600;padding:14px 28px}
+.vazio{background:#fff3c4;color:#6b5200;padding:14px;font-size:15px}
+footer{text-align:center;font-size:13px;color:var(--cinza);padding:20px}
+@media(max-width:560px){h1{font-size:32px}.pessoas{grid-template-columns:1fr 1fr;gap:10px}.pessoa img{width:84px;height:84px}#agenda iframe{height:640px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">LIFE CHECK OUT</a></header>
+<main>
+  <h1>Agende sua primeira reunião</h1>
+  <p class="lead">Escolha com quem você quer conversar. Se não encontrar um horário bom, é só tocar no outro nome e ver a outra agenda.</p>
+  <div class="pessoas">
+    <button type="button" class="pessoa" data-quem="dione" aria-pressed="false">
+      <img src="assets/dione.jpg" alt="Dione Masella"><h2>Dione Masella</h2><span>Advogada e Financial Advisor</span>
+    </button>
+    <button type="button" class="pessoa" data-quem="paulo" aria-pressed="false">
+      <img src="assets/paulo.jpg" alt="Paulo Freitas"><h2>Paulo Freitas</h2><span>Wealth Planner</span>
+    </button>
+  </div>
+  <section id="agenda" aria-live="polite"></section>
+  <p class="aviso">As reuniões são pelo Zoom, com até duas horas cada. O link chega na confirmação do agendamento.</p>
+</main>
+<footer>Life Check Out · Dione Masella e Paulo Freitas</footer>
+<script>
+// Preencher com os links das agendas (Google Agenda, Calendly ou outra)
+const AGENDAS = {
+  dione: '',   // agenda da DM7 que a Dione vai mandar
+  paulo: ''    // agenda que o Paulo já tem
+};
+// Sem agenda ligada, o botão abre o WhatsApp da pessoa para combinar o horário
+const WHATS = { dione: '5511997503316', paulo: '5511975753441' };
+(function(){
+  const box=document.getElementById('agenda');
+  const nomes={dione:'da Dione',paulo:'do Paulo'};
+  document.querySelectorAll('.pessoa').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.pessoa').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const q=b.dataset.quem, url=AGENDAS[q];
+    box.style.display='block';
+    box.innerHTML = url
+      ? '<iframe src="'+url+'" title="Agenda '+nomes[q]+'" loading="lazy"></iframe><br><a class="abrir" href="'+url+'" target="_blank" rel="noopener">Abrir a agenda '+nomes[q]+' em outra aba</a>'
+      : (WHATS[q] ? '<p>Combine o melhor horário direto com '+(q==='dione'?'a Dione':'o Paulo')+':</p><br><a class="botao" href="https://wa.me/'+WHATS[q]+'?text='+encodeURIComponent('Olá! Já fiz o pagamento do Life Check Out e quero marcar a minha primeira reunião.')+'" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>' : '<p class="vazio">A agenda '+nomes[q]+' ainda vai ser ligada aqui.</p>');
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+})();
+</script>
+</body>
+</html>

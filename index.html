@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Check Out · Guia de Continuidade Familiar · Dione Masella e Paulo Freitas</title>
+<meta name="description" content="Consultoria para organizar as informações e orientações que sua família vai precisar se um dia você não puder conduzi-las. Até duas reuniões de até duas horas cada e um guia para a família.">
+<meta property="og:title" content="Life Check Out · Guia de Continuidade Familiar">
+<meta property="og:description" content="Você não pode evitar a dor da sua ausência, mas pode evitar que ela seja ainda maior.">
+<meta property="og:image" content="https://lifecheckout.github.io/assets/emblema.png">
+<meta property="og:url" content="https://lifecheckout.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://lifecheckout.github.io/">
+<meta name="robots" content="index, follow">
+<style>
+:root{
+  --verde:#0b3b2b; --verde-2:#09331d; --verde-3:#064a3a;
+  --ouro:#c9a24a; --ouro-2:#d3a43b; --ouro-claro:#e6cf96;
+  --creme:#f6f1e6; --creme-2:#efe6d2;
+  --texto:#24342d; --cinza:#6a7671; --linha:#d9ccb0;
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--texto);background:var(--creme);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.narrow{max-width:720px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:.2px}
+h2{font-size:clamp(28px,4vw,40px);color:var(--verde);margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-bottom:12px;display:block}
+.rule{display:flex;align-items:center;gap:12px;color:var(--ouro);margin:22px 0}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.rule span{width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+
+/* topo */
+header.top{background:var(--verde-2);color:var(--ouro-claro);border-bottom:1px solid rgba(201,162,74,.35)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.marca{font-family:var(--serif);font-size:20px;letter-spacing:3px;color:var(--ouro);text-decoration:none;font-weight:600}
+.marca small{font-family:var(--sans);font-size:11px;letter-spacing:1.5px;color:var(--ouro-claro);opacity:.8;margin-left:10px;font-weight:400;text-transform:uppercase}
+.top-cta{white-space:nowrap;font-size:14px;color:var(--ouro-claro);text-decoration:none;border:1px solid rgba(201,162,74,.6);padding:8px 16px;border-radius:2px}
+.top-cta:hover{background:rgba(201,162,74,.12)}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 50% 0%, #0f4a33 0%, var(--verde-2) 60%, #06281a 100%);color:#f3ecdc;text-align:center;padding:56px 0 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,74,.45);pointer-events:none}
+.emblema{width:170px;height:auto;display:block;margin:0 auto 18px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 72%)}
+.hero .titulo-produto{font-family:var(--serif);color:var(--ouro);font-size:clamp(34px,6vw,56px);letter-spacing:4px;font-weight:600}
+.hero .sub-produto{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--ouro-claro)}
+.hero h1{font-size:clamp(26px,4.2vw,40px);color:#fff;max-width:760px;margin:30px auto 16px;font-weight:500}
+.hero p.lead{max-width:640px;margin:0 auto;color:#e2dccd;font-size:18px}
+.btn{display:inline-block;font-family:var(--sans);font-weight:600;font-size:16px;text-decoration:none;padding:16px 30px;border-radius:2px;letter-spacing:.3px;transition:transform .15s, background .15s;cursor:pointer;border:0}
+.btn-ouro{background:linear-gradient(180deg,#d9b25a,#b8902f);color:#1c2a22;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn-ouro:hover{transform:translateY(-1px)}
+.btn-linha{border:1px solid var(--verde);color:var(--verde);background:transparent}
+.btn-linha:hover{background:rgba(11,59,43,.06)}
+.hero .acoes{margin-top:32px}
+.hero .resumo{margin-top:16px;font-size:14px;color:var(--ouro-claro);letter-spacing:.4px}
+
+/* seções */
+section{padding:76px 0}
+.alt{background:#fff}
+.verde{background:var(--verde);color:#efe8d8}
+.verde h2{color:var(--ouro)}
+
+.lista-falta{list-style:none;display:grid;gap:14px;margin-top:26px}
+.lista-falta li{background:#fff;border-left:3px solid var(--ouro);padding:16px 20px;font-size:17px}
+.nota{color:var(--cinza);font-size:15px;margin-top:18px}
+
+.cita{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,30px);color:var(--verde);text-align:center;max-width:760px;margin:0 auto;line-height:1.35}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px;counter-reset:p}
+.passo{border-top:1px solid var(--ouro);padding-top:18px}
+.passo .n{font-family:var(--serif);font-size:34px;color:var(--ouro);line-height:1}
+.passo h3{font-size:22px;color:var(--verde);margin:8px 0 6px}
+.passo p{font-size:15px;color:#3c4a43}
+
+/* temas */
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:30px}
+.tema{background:rgba(255,255,255,.03);border:1px solid rgba(201,162,74,.35);padding:22px 22px 24px}
+.tema .n{font-family:var(--serif);color:var(--ouro);font-size:15px;letter-spacing:2px}
+.tema h3{font-size:22px;color:#fff;margin:4px 0 8px;font-weight:500}
+.tema p{font-size:14.5px;color:#cfd6cf}
+
+.temas-lista{list-style:none;margin-top:26px;max-width:620px}
+.temas-lista li{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(201,162,74,.3);font-family:var(--serif);font-size:22px;color:#fff}
+.temas-lista li span{color:var(--ouro);min-width:42px;font-size:18px;letter-spacing:1px}
+.temas-nota{margin-top:20px;color:#cfd6cf;font-size:15px;font-style:italic;max-width:620px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:24px}
+.pessoa h3{font-size:24px;color:var(--verde);margin:16px 0 6px}
+.pessoa p{font-size:15.5px}
+.pessoa .cargo{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-bottom:8px}
+.pessoa .regs{font-size:12px;letter-spacing:2px;color:var(--cinza);margin-top:10px}
+.pessoa{text-align:center;max-width:420px;margin:0 auto}
+.pessoa img.foto,.pessoa .foto{display:block;width:210px;height:210px;margin:0 auto;padding:0;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid var(--ouro)}
+.pessoa img.foto[alt="Dione Masella"]{object-position:50% 30%}
+.pessoa img.foto[alt="Paulo Freitas"]{object-position:45% 25%}
+.pessoa h3{margin-top:22px;text-transform:uppercase;letter-spacing:2px;font-size:20px}
+.pessoa .falar{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--verde);text-decoration:none;border-bottom:1px solid var(--ouro)}
+@media (max-width:820px){.dupla{grid-template-columns:1fr}}
+/* é / não é */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.card{background:#fff;padding:26px;border:1px solid var(--linha)}
+.card h3{font-size:22px;color:var(--verde);margin-bottom:10px}
+.card ul{padding-left:18px}
+.card li{margin:6px 0;font-size:15.5px}
+
+/* quem */
+.quem{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center}
+.foto{width:220px;height:270px;background:var(--creme-2);border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;color:var(--cinza);font-size:13px;text-align:center;padding:12px;object-fit:cover}
+
+/* investimento */
+.preco-box{background:#fff;border:1px solid var(--ouro);max-width:640px;margin:30px auto 0;padding:38px 34px;text-align:center;position:relative}
+.preco-box::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.35);pointer-events:none}
+.preco{font-family:var(--serif);font-size:54px;color:var(--verde);line-height:1;margin:10px 0 4px}
+.preco-box ul{list-style:none;margin:22px 0 26px;text-align:left;display:inline-block}
+.preco-box li{padding:5px 0 5px 26px;position:relative;font-size:15.5px}
+.preco-box li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border:1px solid var(--ouro);transform:rotate(45deg)}
+.preco-box .botoes{display:flex;flex-direction:column;gap:12px;align-items:center}
+.preco-box .depois{font-size:14px;color:var(--cinza);margin-top:18px}
+
+/* pix */
+dialog#pix{border:1px solid var(--ouro);padding:32px 26px 26px;max-width:460px;width:92%;text-align:center;color:var(--texto);background:#fff;position:relative}
+dialog#pix::backdrop{background:rgba(9,51,29,.6)}
+dialog#pix h2{font-family:var(--serif);color:var(--verde);font-size:30px}
+.pix-valor{font-family:var(--serif);font-size:36px;color:var(--verde);margin:4px 0 12px}
+#pix-codigo{width:100%;font-family:monospace;font-size:12px;margin:12px 0;padding:8px;border:1px solid var(--linha);resize:none;word-break:break-all}
+.pix-fav{font-size:13px;color:var(--cinza);margin-top:8px}
+dialog#pix hr{border:0;border-top:1px solid var(--linha);margin:18px 0}
+.pix-acoes{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:12px}
+.pix-fechar{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;color:var(--cinza);cursor:pointer}
+button.btn{cursor:pointer;font:inherit}
+
+/* faq */
+details{border-bottom:1px solid var(--linha);padding:18px 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:21px;color:var(--verde);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ouro);font-family:var(--sans);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:#3c4a43;font-size:15.5px}
+
+/* final */
+.final{text-align:center;background:radial-gradient(ellipse at 50% 100%, #0f4a33 0%, var(--verde-2) 65%);color:#efe8d8}
+.final .sol{width:300px;max-width:80%;display:block;margin:0 auto 10px;-webkit-mask-image:radial-gradient(ellipse at 50% 60%,#000 50%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 60%,#000 50%,transparent 72%)}
+.final .cita{color:#fff}
+.final .acoes{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.final .btn-linha{border-color:var(--ouro);color:var(--ouro-claro)}
+footer{background:#06281a;color:#9faea6;font-size:13px;text-align:center;padding:22px 0}
+
+/* rascunho: pontos a confirmar (aparecem só enquanto CONFIG.rascunho = true) */
+.tbd{background:#fff3c4;color:#6b5200;padding:0 4px;border-radius:2px;font-size:.92em}
+body:not(.rascunho) .tbd{display:none}
+.faixa-rascunho{background:#fff3c4;color:#6b5200;font-size:13px;text-align:center;padding:6px 10px}
+body:not(.rascunho) .faixa-rascunho{display:none}
+
+@media (max-width:820px){
+  .passos{grid-template-columns:1fr 1fr}
+  .duas,.quem{grid-template-columns:1fr}
+  .foto{margin:0 auto}
+  section{padding:58px 0}
+}
+@media (max-width:520px){
+  .passos{grid-template-columns:1fr}
+  .marca small{display:none}
+  .marca{font-size:16px;letter-spacing:2px}
+  .top-cta{white-space:nowrap;padding:6px 12px;font-size:13px}
+  .hero .titulo-produto{letter-spacing:2px}
+  .hero::after{inset:8px}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "name": "Life Check Out",
+   "serviceType": "Guia de Continuidade Familiar",
+   "description": "Até 2 reuniões de até 2 horas cada para organizar as informações e orientações que sua família vai precisar se você faltar.",
+   "url": "https://lifecheckout.github.io/",
+   "areaServed": "BR",
+   "offers": {
+    "@type": "Offer",
+    "price": "1200.00",
+    "priceCurrency": "BRL"
+   },
+   "provider": [
+    {
+     "@id": "https://lifecheckout.github.io/#dione"
+    },
+    {
+     "@id": "https://lifecheckout.github.io/#paulo"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://lifecheckout.github.io/#dione",
+   "name": "Dione Masella",
+   "jobTitle": "Advogada e Wealth Planner",
+   "sameAs": [
+    "https://www.instagram.com/dione.masella/",
+    "https://www.linkedin.com/in/dione-masella-45679aa0/",
+    "https://linktr.ee/dionemasella"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://lifecheckout.github.io/#paulo",
+   "name": "Paulo Freitas",
+   "jobTitle": "Wealth Planner"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Isso é um testamento?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O Life Check Out organiza informações e orientações para a família. Testamento, inventário e questões tributárias são feitos com advogado e contador; quando esses temas aparecerem, você sai sabendo o que procurar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Minhas informações ficam com você?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O guia é seu. Você decide onde guardar, como atualizar e com quem compartilhar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Preciso levar documentos para a reunião?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ajuda muito. Depois do pagamento você recebe uma lista curta do que separar, para as conversas renderem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "As reuniões são online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sim. As reuniões são online, pelo Zoom, no horário que você escolher na agenda."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "E se a minha situação for mais complexa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A profundidade de cada tema se ajusta à sua realidade. Se aparecerem pontos que pedem um planejamento mais amplo, você sai sabendo quais caminhos considerar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O Life Check Out substitui um planejamento sucessório?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O Life Check Out é uma ferramenta de organização e comunicação do que já está feito. Caso identifiquemos, a quatro mãos com o cliente, a necessidade de medidas complementares, como holding, testamento, seguro de vida, offshore ou qualquer outra ferramenta de planejamento patrimonial e sucessório, o cliente será alertado e orientado sobre os possíveis caminhos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Se eu precisar alterar alguma informação no Life Check Out, como funciona?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Durante o processo, você será orientado sobre como realizar a manutenção e a atualização das informações, garantindo que seu guia acompanhe as mudanças que ocorrerem ao longo da sua vida."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="faixa-rascunho">Versão para aprovação: os trechos em amarelo ainda dependem de informações suas e somem na versão final.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#">LIFE CHECK OUT<small>por Dione Masella e Paulo Freitas</small></a>
+    <a class="top-cta" href="#investimento">Quero o meu</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <img class="emblema" src="assets/emblema.png" alt="Emblema do Life Check Out: árvore dourada dentro de um escudo">
+    <div class="titulo-produto">LIFE CHECK OUT</div>
+    <div class="rule" style="max-width:420px;margin:14px auto"><span></span></div>
+    <div class="sub-produto">Guia de Continuidade Familiar</div>
+    <h1>Quando você morrer, sua família saberá o que fazer?</h1>
+    <p class="lead">Uma consultoria para reunir, com método, as informações e orientações de que sua família vai precisar se um dia você não puder conduzi-las pessoalmente.</p>
+    <div class="acoes"><a class="btn btn-ouro" href="#investimento">Quero um guia</a></div>
+    <div class="resumo">Até duas reuniões de até duas horas cada</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <span class="eyebrow">Por que isso importa</span>
+    <h2>Quando alguém falta, a família se perde.</h2>
+    <p>E não é apenas pela perda afetiva ou financeira, mas também por não saber o que fazer, por onde começar ou como seguir.</p>
+    <p>Com o luto ou a doença, ainda vêm as perguntas que só você saberia responder:</p>
+    <ul class="lista-falta">
+      <li>Em quais instituições estão as contas e os investimentos dentro e fora do Brasil?</li>
+      <li>Existe seguro de vida ou previdência? Como acessá-los?</li>
+      <li>Quem são o contador, o advogado e o consultor de confiança?</li>
+      <li>Quais contas e compromissos vencem todo mês?</li>
+      <li>O que você gostaria que fosse feito, e quem deveria decidir por você?</li>
+      <li>O que precisa ser resolvido com mais urgência?</li>
+    </ul>
+    <p class="nota">O Life Check Out existe para que essas e inúmeras outras respostas estejam em um só lugar, organizadas por você.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="cita">“Você não pode evitar a dor da sua ausência, mas pode evitar que ela seja ainda maior.”</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Duas reuniões, muitas descobertas e um guia para sua família.</h2>
+    <p style="max-width:720px">Não é um formulário para preencher sozinho. É uma entrevista estruturada, consultiva, feita para lembrar o que normalmente ninguém sabe até precisar.</p>
+    <div class="passos">
+      <div class="passo"><div class="n">01</div><h3>Sua reserva</h3><p>Você faz o pagamento e escolhe o melhor horário na agenda. Recebe a lista do que separar antes da primeira conversa.</p></div>
+      <div class="passo"><div class="n">02</div><h3>Entrevista</h3><p>Primeira reunião: estrutura familiar, patrimônio, proteção, contatos, compromissos, preferências e pontos de atenção.</p></div>
+      <div class="passo"><div class="n">03</div><h3>Consolidação</h3><p>Segunda reunião: revisão das informações, pendências esclarecidas e direcionamento final.</p></div>
+      <div class="passo"><div class="n">04</div><h3>Seu guia</h3><p>Você recebe o Guia de Continuidade Familiar em arquivo online, para manter no digital ou imprimir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="cita">“Deixe respostas, não dúvidas.”</p>
+  </div>
+</section>
+
+<section class="verde">
+  <div class="wrap">
+    <span class="eyebrow">O que é abordado</span>
+    <h2>Os temas da consultoria</h2>
+    <ol class="temas-lista">
+      <li><span>I</span>Organização pessoal e familiar</li>
+      <li><span>II</span>Patrimônio e vida financeira</li>
+      <li><span>III</span>Proteção e planejamento</li>
+      <li><span>IV</span>Situações de incapacidade ou ausência</li>
+      <li><span>V</span>Informações e referências importantes</li>
+      <li><span>VI</span>Preferências e orientações pessoais</li>
+      <li><span>VII</span>Continuidade e legado familiar</li>
+    </ol>
+    <p class="temas-nota">A profundidade de cada tema será definida de acordo com a realidade, a estrutura e as necessidades de cada cliente.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">Quem conduz</span>
+    <h2>Quem somos</h2></div>
+    <div class="dupla">
+      <div class="pessoa">
+        <img class="foto" src="assets/dione.jpg" alt="Dione Masella">
+        <h3>Dione Masella</h3>
+        <div class="cargo">Advogada e Financial Advisor</div>
+        <p>Atua no mercado financeiro e no direito há mais de 10 anos. Com vasta experiência jurídica, é responsável pelas ferramentas do planejamento sucessório (testamento, doação, holding, offshore, trust, fundo exclusivo, condomínio e fundação) e está à frente dos investimentos internacionais e das operações de Real Estate na Flórida e em Portugal.</p>
+        <a class="falar" id="falar-dione" href="#">Conversar com a Dione</a>
+      </div>
+      <div class="pessoa">
+        <img class="foto" src="assets/paulo.jpg" alt="Paulo Freitas">
+        <h3>Paulo Freitas</h3>
+        <div class="cargo">Wealth Planner</div>
+        <p>Com mais de 10 anos de experiência em planejamento financeiro pessoal e proteção financeira, está à frente das operações de seguros de vida, previdência privada e investimentos no Brasil. Também é responsável por encontrar e filtrar investimentos, soluções financeiras e de sucessão patrimonial ao redor do mundo, de acordo com o perfil de cada cliente. Também atua como conselheiro consultivo empresarial.</p>
+        <a class="falar" id="falar-paulo" href="#">Conversar com o Paulo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="investimento">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">Investimento</span><h2>Life Check Out</h2></div>
+    <div class="preco-box">
+      <div class="preco">R$ 1.200</div>
+      <div style="color:var(--cinza);font-size:14px">pagamento único</div>
+      <ul>
+        <li>Até duas reuniões de até duas horas cada</li>
+        <li>Entrevista de Continuidade Familiar</li>
+        <li>Guia de Continuidade Familiar em arquivo online</li>
+        <li>Lista do que separar antes da primeira reunião</li>
+      </ul>
+      <div class="botoes">
+        <button type="button" class="btn btn-ouro" id="btn-pix">Pagar com Pix</button>
+        <a class="btn btn-linha" id="btn-cartao" href="#">Pagar com cartão</a>
+        <a class="btn btn-ouro" id="btn-contratar" href="#" style="display:none">Quero contratar pelo WhatsApp</a>
+      </div>
+      <p class="depois"><span id="txt-parcelas">Pix à vista, ou cartão em até 3x sem juros (de 4x a 6x, com juros do cartão).</span> Depois do pagamento, você escolhe com quem quer conversar, Dione ou Paulo, e marca o horário na agenda.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap narrow">
+    <span class="eyebrow">Dúvidas</span>
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Isso é um testamento?</summary><p>Não. O Life Check Out organiza informações e orientações para a família. Testamento, inventário e questões tributárias são feitos com advogado e contador; quando esses temas aparecerem, você sai sabendo o que procurar.</p></details>
+    <details><summary>Minhas informações ficam com você?</summary><p>O guia é seu. Você decide onde guardar, como atualizar e com quem compartilhar.</p></details>
+    <details><summary>Preciso levar documentos para a reunião?</summary><p>Ajuda muito. Depois do pagamento você recebe uma lista curta do que separar, para as conversas renderem.</p></details>
+    <details><summary>As reuniões são online?</summary><p>Sim. As reuniões são online, pelo Zoom, no horário que você escolher na agenda.</p></details>
+    <details><summary>E se a minha situação for mais complexa?</summary><p>A profundidade de cada tema se ajusta à sua realidade. Se aparecerem pontos que pedem um planejamento mais amplo, você sai sabendo quais caminhos considerar.</p></details>
+    <details><summary>O Life Check Out substitui um planejamento sucessório?</summary><p>Não. O Life Check Out é uma ferramenta de organização e comunicação do que já está feito. Caso identifiquemos, a quatro mãos com o cliente, a necessidade de medidas complementares, como holding, testamento, seguro de vida, offshore ou qualquer outra ferramenta de planejamento patrimonial e sucessório, o cliente será alertado e orientado sobre os possíveis caminhos.</p></details>
+    <details><summary>Se eu precisar alterar alguma informação no Life Check Out, como funciona?</summary><p>Durante o processo, você será orientado sobre como realizar a manutenção e a atualização das informações, garantindo que seu guia acompanhe as mudanças que ocorrerem ao longo da sua vida.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img class="sol" src="assets/sol.png" alt="">
+    <p class="cita">Organize hoje o que a sua família vai precisar amanhã.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="#investimento">Quero o meu Life Check Out</a>
+      <a class="btn btn-linha" id="btn-whats" href="#">Tirar uma dúvida no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<dialog id="pix" aria-labelledby="pix-titulo">
+  <h2 id="pix-titulo">Pagar com Pix</h2>
+  <p class="pix-valor">R$ 1.200,00</p>
+  <p>Copie o código abaixo e cole no app do seu banco, em <b>Pix Copia e Cola</b>.</p>
+  <textarea id="pix-codigo" readonly rows="4"></textarea>
+  <button type="button" class="btn btn-ouro" id="pix-copiar">Copiar código Pix</button>
+  <p class="pix-fav">Favorecido: <span id="pix-nome"></span></p>
+  <hr>
+  <p>Já pagou? Mande o comprovante e escolha o horário da sua primeira reunião.</p>
+  <div class="pix-acoes">
+    <a class="btn btn-linha" id="pix-comprovante" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
+    <a class="btn btn-ouro" href="agendar.html">Escolher o horário</a>
+  </div>
+  <button type="button" class="pix-fechar" id="pix-fechar" aria-label="Fechar">×</button>
+</dialog>
+
+<footer>Life Check Out · Dione Masella · <span id="ano"></span></footer>
+
+<script>
+// Preencher antes de publicar. Contas no nome da Dione.
+const CONFIG = {
+  rascunho: false,        // false = versão final (some a faixa amarela)
+  valor: '1200.00',
+  chavePix: '',          // chave Pix da Dione (CPF, CNPJ, e-mail, celular com +55 ou aleatória)
+  pixNome: '',           // nome do favorecido como está no banco (até 25 letras, sem acento)
+  pixCidade: '',         // cidade do favorecido (até 15 letras, sem acento)
+  linkCartao: '',        // link de pagamento da InfinitePay (cartão, até 3x)
+  whatsappDione: '5511997503316',     // só números, com 55 e DDD
+  whatsappPaulo: '5511975753441',
+  mensagemWhats: 'Olá! Vim pela página do Life Check Out e tenho uma dúvida.',
+  mensagemComprovante: 'Olá, Dione! Acabei de fazer o Pix do Life Check Out. Segue o comprovante.'
+};
+(function(){
+  if (CONFIG.rascunho) document.body.classList.add('rascunho');
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const wa=(n,m)=>n?'https://wa.me/'+n+'?text='+encodeURIComponent(m):'';
+  const liga=(id,url)=>{const a=document.getElementById(id);if(!a)return;if(url){a.href=url;a.target='_blank';a.rel='noopener';}else{a.removeAttribute('href');a.style.display='none';}};
+  liga('btn-cartao', CONFIG.linkCartao);
+  liga('falar-dione', wa(CONFIG.whatsappDione,CONFIG.mensagemWhats));
+  liga('falar-paulo', wa(CONFIG.whatsappPaulo,CONFIG.mensagemWhats));
+  liga('btn-whats', wa(CONFIG.whatsappDione,CONFIG.mensagemWhats));
+  liga('pix-comprovante', wa(CONFIG.whatsappDione,CONFIG.mensagemComprovante));
+  // Pix copia e cola (BR Code estático com valor)
+  const tira=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+  const campo=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+  const crc=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}return c.toString(16).toUpperCase().padStart(4,'0');};
+  const brcode=()=>{const p=campo('00','01')+campo('26',campo('00','br.gov.bcb.pix')+campo('01',CONFIG.chavePix))+campo('52','0000')+campo('53','986')+campo('54',CONFIG.valor)+campo('58','BR')+campo('59',tira(CONFIG.pixNome).slice(0,25))+campo('60',tira(CONFIG.pixCidade).slice(0,15))+campo('62',campo('05','LCO'))+'6304';return p+crc(p);};
+  // Plano B: sem Pix e sem cartão, a contratação vai para o WhatsApp da Dione
+  if(!CONFIG.chavePix && !CONFIG.linkCartao && CONFIG.whatsappDione){const c=document.getElementById('btn-contratar');c.href=wa(CONFIG.whatsappDione,'Olá, Dione! Vim pela página e quero contratar o Life Check Out.');c.target='_blank';c.rel='noopener';c.style.display='';const tp=document.getElementById('txt-parcelas');tp.textContent='Pix à vista, ou cartão em até 3x sem juros (de 4x a 6x, com juros do cartão). A Dione te passa o pagamento pelo WhatsApp.';document.querySelector('.depois').lastChild.textContent=' Depois do pagamento, você escolhe com quem quer conversar, Dione ou Paulo, e marca o horário.';}
+  const bPix=document.getElementById('btn-pix'), dlg=document.getElementById('pix');
+  if(!CONFIG.chavePix){bPix.style.display='none';}
+  else{
+    document.getElementById('pix-codigo').value=brcode();
+    document.getElementById('pix-nome').textContent=CONFIG.pixNome;
+    bPix.onclick=()=>dlg.showModal();
+    document.getElementById('pix-fechar').onclick=()=>dlg.close();
+    document.getElementById('pix-copiar').onclick=async e=>{const c=document.getElementById('pix-codigo');try{await navigator.clipboard.writeText(c.value);}catch(_){c.select();document.execCommand('copy');}e.target.textContent='Código copiado!';};
+  }
+})();
+</script>
+</body>
+</html>
