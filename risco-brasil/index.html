@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora Risco Brasil · Dione Masella</title>
+<meta name="description" content="Se o Brasil apertar, quanto da sua vida aperta junto? Responda 16 perguntas com estimativas e veja seu Índice de Exposição ao Brasil, com o ponto mais exposto da sua renda, do seu patrimônio e da sua família.">
+<meta property="og:title" content="Calculadora Risco Brasil">
+<meta property="og:description" content="Se o Brasil apertar, quanto da sua vida aperta junto? Descubra em cerca de 4 minutos.">
+<meta property="og:image" content="https://lifecheckout.github.io/risco-brasil/assets/dm7-escuro.png">
+<meta property="og:url" content="https://lifecheckout.github.io/risco-brasil/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://lifecheckout.github.io/risco-brasil/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora Risco Brasil","url":"https://lifecheckout.github.io/risco-brasil/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"pt-BR","isAccessibleForFree":true,"description":"Questionário de 16 perguntas que calcula o Índice de Exposição ao Brasil (de 10 a 100) em quatro pilares: ganhar, ter, acessar e transmitir, e reagir.","creator":{"@type":"Person","name":"Dione Masella","jobTitle":"Advogada e Wealth Planner","sameAs":["https://www.instagram.com/dione.masella/","https://linktr.ee/dionemasella"]}}
+</script>
+<style>
+:root{
+  --navy:#091f3b; --navy-2:#132f52; --gold:#c49a40; --gold-dk:#8a6625;
+  --paper:#f7f6f2; --ink:#162b42; --muted:#5f6a75; --line:#dcdad2; --white:#fff;
+  --serif:Georgia,"Times New Roman",serif; --sans:"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.15;color:var(--navy)}
+p{margin:0;color:var(--muted)}
+
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dk);font-weight:600}
+
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top-in{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{height:44px;width:auto;display:block}
+.top .who{text-align:right;line-height:1.3}
+.top .who b{display:block;font-family:var(--serif);font-weight:400;font-size:16px;color:var(--navy)}
+.top .who span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:2px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;font-size:15px;letter-spacing:.02em;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--navy-2)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#d0a84f}
+.btn-line{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-line:hover{background:#091f3b0d}
+.txtbtn{background:none;border:0;padding:6px 0;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding:64px 0 56px}
+.hero h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.01em;margin-top:14px}
+.hero h1 em{font-style:italic;color:#9e7428}
+.hero .lead{font-size:18px;max-width:520px;margin:22px 0 30px}
+.hero .meta{margin-top:18px;font-size:13px;color:var(--muted)}
+.arch{background:var(--navy);border-radius:200px 200px 2px 2px;min-height:440px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:40px}
+.arch:after{content:"";position:absolute;inset:14px;border:1px solid #c49a4055;border-radius:190px 190px 2px 2px;pointer-events:none}
+.arch .big{font-family:var(--serif);font-size:38px;line-height:1.15;color:var(--gold)}
+.arch .sub{margin-top:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9d3de}
+.arch .words{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.arch .words span{border:1px solid #ffffff40;padding:6px 12px;border-radius:20px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.steps div{padding:28px 28px 32px 0}
+.steps div+div{padding-left:28px;border-left:1px solid var(--line)}
+.steps .n{font-family:var(--serif);font-size:15px;color:var(--gold-dk)}
+.steps h3{font-size:22px;margin:6px 0 6px}
+.steps p{font-size:15px}
+
+.bio{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;border-top:1px solid var(--line);padding:32px 0 56px}
+.bio .mono{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--navy)}
+.bio b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--navy)}
+.bio p{font-size:15px;max-width:680px}
+
+.panel{max-width:680px;margin:auto;padding:48px 24px 64px}
+.track{display:flex;gap:4px;margin-bottom:28px}
+.track i{flex:1;height:3px;background:var(--line)}
+.track i.on{background:var(--gold)}
+.qhead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.qnum{font-family:var(--serif);font-size:15px;color:var(--gold-dk)}
+.qcat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.qtitle{font-size:clamp(26px,4.6vw,34px)}
+.qhint{margin:12px 0 26px;font-size:15px}
+.opts{border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:18px 4px;font-size:16px;color:var(--ink);min-height:60px}
+.opt:before{content:"";width:16px;height:16px;border-radius:50%;border:1px solid #a9adb2;flex:none;transition:all .15s}
+.opt:hover{background:#ffffff99}
+.opt.sel:before{border:5px solid var(--navy)}
+.opt.sel{color:var(--navy);font-weight:600}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:var(--muted)}
+
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.field em{font-style:normal;font-weight:400;color:var(--muted)}
+.field input{width:100%;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:#fff;font-size:16px}
+.field input:focus{border-color:var(--navy);outline:0}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 18px}
+.consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.err{color:#9b2c2c;font-size:14px;min-height:22px}
+
+.res{max-width:880px;margin:auto;padding:44px 24px 64px}
+.res-head{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:end;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.res-head h1{font-size:clamp(30px,4.6vw,44px);margin-top:12px}
+.res-head p{margin-top:12px;max-width:460px}
+.score{background:var(--navy);color:#fff;padding:24px 24px 20px}
+.score .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b9c4d0}
+.score .val{font-family:var(--serif);font-size:56px;line-height:1;color:#fff;margin:10px 0 4px}
+.score .val small{font-size:18px;color:#b9c4d0}
+.scale{position:relative;margin-top:16px;height:6px;background:linear-gradient(90deg,#3f9b5f 0 27.8%,#e3c341 27.8% 50%,#e08a2e 50% 72.2%,#d24a3c 72.2%)}
+.faixa{font-style:normal}
+.faixa-desc{font-size:15px;margin-top:8px;padding-left:12px;border-left:3px solid currentColor}
+.points .saiba{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--gold-dk);text-decoration:none;border-bottom:1px solid currentColor}
+.scale b{position:absolute;top:-5px;width:2px;height:16px;background:#fff}
+.scale-l{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#b9c4d0;margin-top:8px}
+
+.sec{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec>h2,.sec h2{font-size:26px;margin-bottom:6px}
+.points{list-style:none;margin:18px 0 0;padding:0;counter-reset:p}
+.points li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:18px 0;border-top:1px solid var(--line)}
+.points li:first-child{border-top:0}
+.points li:before{counter-increment:p;content:counter(p,decimal-leading-zero);font-family:var(--serif);color:var(--gold-dk);font-size:15px;padding-top:2px}
+.points h3{font-size:19px;margin-bottom:4px}
+.points p{font-size:15px}
+.points .tag{display:inline-block;font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-left:10px;color:var(--gold-dk);vertical-align:2px}
+.points .tag.ok{color:#3d6b52}
+
+.lco{background:radial-gradient(ellipse at 0% 0%,#0f4a33 0%,#0b3b2b 55%,#09331d 100%);color:#fff;border:1px solid #c9a24a80;outline:1px solid #c9a24a40;outline-offset:-8px;margin:36px 0 0;padding:40px 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+.lco .kicker{color:#c9a24a;display:flex;align-items:center;gap:12px}
+.lco .kicker img{width:46px;height:auto;-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+.lco h2{color:#fff;font-size:clamp(26px,3.8vw,34px);margin:12px 0 14px}
+.lco p{color:#d6ddd6}
+.lco ul{list-style:none;padding:0;margin:0}
+.lco li{padding:12px 0;border-top:1px solid #ffffff22;font-size:15px;color:#e5eaf0}
+.lco li:first-child{border-top:0;padding-top:0}
+.lco li b{display:block;font-family:var(--serif);font-weight:400;color:#c9a24a;font-size:16px}
+.lco .price{margin-top:22px;font-size:13px;letter-spacing:.06em;color:#c3cdc5}
+.lco .price strong{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:#fff;letter-spacing:0}
+.lco .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.lco .btn-line{color:#fff;border-color:#ffffff70}
+.lco .btn-line:hover{background:#ffffff12}
+.lco .q{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:20px;font-family:var(--serif);font-style:italic;color:#e5eaf0;font-size:17px}
+
+.talk{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.talk .acts{display:flex;gap:12px;flex-wrap:wrap}
+.method{font-size:14px;color:var(--muted);padding-top:24px}
+.method summary{cursor:pointer;color:var(--ink)}
+.method p{font-size:14px;margin-top:10px;max-width:720px}
+.draft{font-size:12px;color:var(--gold-dk);margin-bottom:14px}
+
+.foot{border-top:1px solid var(--line)}
+.foot-in{max-width:1120px;margin:auto;padding:22px 24px 34px;display:flex;justify-content:space-between;gap:24px;font-size:12px;color:var(--muted);line-height:1.6}
+.foot-in p{max-width:640px;font-size:12px}
+dialog{max-width:560px;border:0;padding:32px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#091f3b99}
+dialog h2{font-size:24px;margin-bottom:12px}
+dialog p{font-size:14px;margin-bottom:10px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 40px}
+  .arch{min-height:260px;border-radius:140px 140px 2px 2px}
+  .arch:after{border-radius:130px 130px 2px 2px}
+  .arch .big{font-size:30px}
+  .steps{grid-template-columns:1fr}
+  .steps div,.steps div+div{padding:22px 0;border-left:0;border-top:1px solid var(--line)}
+  .steps div:first-child{border-top:0}
+  .res-head{grid-template-columns:1fr;gap:24px}
+  .lco{grid-template-columns:1fr;padding:32px 24px;gap:24px}
+  .talk{grid-template-columns:1fr}
+  .foot-in{flex-direction:column}
+}
+@media (max-width:520px){
+  .top img{height:36px}
+  .top .who b{font-size:14px}
+  .top .who span{font-size:9px;letter-spacing:.14em}
+  .hero .lead{font-size:17px}
+  .hero .btn{width:100%}
+  .bio{grid-template-columns:1fr;gap:14px}
+  .lco .acts .btn,.talk .acts .btn{width:100%}
+}
+@media print{.top,.foot,.acts,.txtbtn,.method,.draft{display:none!important}body{background:#fff}.lco{break-inside:avoid}}
+
+.pill{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.pill:first-child{border-top:0}
+.pill .bar{height:8px;background:var(--line);position:relative}
+.pill .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--navy)}
+.pill.top-p b{color:var(--gold-dk)}
+.pill .bar.top-b i{background:var(--gold)}
+.pill span:last-child{text-align:right;font-family:var(--serif);color:var(--navy)}
+.next{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:22px 24px;margin-top:18px}
+.next h3{font-size:21px;margin-bottom:6px}
+.next p{font-size:15px}
+.opt.multi:before{border-radius:3px}
+.opt.multi.sel:before{border:5px solid var(--navy)}
+.qnext{margin-top:20px}
+.radios{display:flex;gap:20px;margin:4px 0 16px;font-size:15px}
+.radios label{display:flex;gap:8px;align-items:center}
+.radios input{accent-color:var(--navy);width:18px;height:18px}
+.ok-msg{background:#eef5ef;border:1px solid #bcd6c3;color:#2f5d3f;padding:16px 18px;font-size:15px;margin-top:8px}
+.ok-msg p{color:#2f5d3f}
+.close{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--navy);padding:30px 0 6px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#" id="home" aria-label="Início"><img src="assets/dm7-escuro.png" alt="DM7 Financial Advisory"></a>
+    <div class="who"><b>Dione Masella</b><span>Advogada e Wealth Planner</span></div>
+  </div>
+</header>
+
+<main>
+<section id="landing">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="kicker">Calculadora Risco Brasil</span>
+        <h1>Se o Brasil apertar, quanto da sua vida <em>aperta junto?</em></h1>
+        <p class="lead">Perguntas sobre a sua renda, o seu patrimônio e a sua família. No fim, você vê o seu Índice de Exposição ao Brasil e o ponto que merece atenção primeiro.</p>
+        <button class="btn btn-gold" id="start">Começar</button>
+        <p class="meta">Cerca de 4 minutos. Responda com uma estimativa: não precisa de números exatos, documentos ou dados bancários.</p>
+      </div>
+      <div class="arch" aria-hidden="true">
+        <div class="big">Ganhar.<br>Ter. Acessar.<br>Reagir.</div>
+        <div class="sub">Os quatro pilares do índice</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div><span class="n">01</span><h3>Você responde</h3><p>Renda, moeda, patrimônio, acesso ao dinheiro e planos da família. Tudo por faixas, sem valores.</p></div>
+      <div><span class="n">02</span><h3>O índice sai na hora</h3><p>Um número de 10 a 100, dividido em quatro pilares, mostrando onde a sua vida depende mais do Brasil.</p></div>
+      <div><span class="n">03</span><h3>Um próximo passo</h3><p>O ponto mais exposto no seu caso e, se você quiser, uma conversa sobre ele.</p></div>
+    </div>
+
+    <div class="bio">
+      <div class="mono">DM</div>
+      <div>
+        <b>Dione Masella</b>
+        <p>Advogada e Wealth Planner. Atua com investimentos, internacionalização de patrimônio e planejamento patrimonial e sucessório.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="track" id="track"></div>
+  <div class="qhead"><span class="qnum" id="qnum"></span><span class="qcat" id="qcat"></span></div>
+  <h2 class="qtitle" id="qtitle" tabindex="-1"></h2>
+  <p class="qhint" id="qhint"></p>
+  <div class="opts" id="opts"></div>
+  <button class="btn qnext" id="qnext" hidden>Continuar</button>
+  <div class="qfoot"><button class="txtbtn" id="back">Voltar</button><span id="qtip"></span></div>
+</section>
+
+<section id="result" class="res" hidden></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>A Calculadora Risco Brasil é um indicador educativo, feito com as suas próprias estimativas. Não mede risco de perda, não é recomendação de investimento e não substitui uma análise individual, jurídica ou tributária.</p>
+    <div>© <span id="yr"></span> Dione Masella · DM7 · <button class="txtbtn" id="privacy2" style="font-size:12px;padding:0">Privacidade</button></div>
+  </div>
+</footer>
+
+<dialog id="pdlg">
+  <h2>Seus dados</h2>
+  <p>As respostas da calculadora ficam só neste navegador, por até 30 dias, para você poder retomar. Nada é enviado enquanto você não preencher o formulário do resultado e marcar a autorização.</p>
+  <p>Se você enviar o formulário, seu nome, contato e respostas vão para Dione Masella e Paulo Freitas, que usam esses dados apenas para analisar o seu caso e falar com você pelo canal que você escolher. Nada é compartilhado com terceiros. Para pedir acesso, correção ou exclusão dos seus dados, escreva para <span id="pmail"></span>.</p>
+  <form method="dialog"><button class="btn" style="margin-top:8px">Fechar</button></form>
+</dialog>
+
+<script>
+'use strict';
+/* ===== CONFIGURAÇÃO ===== */
+const CONFIG = {
+  lcoUrl:       'https://lifecheckout.github.io/',
+  whatsDione:   '5511997503316',
+  whatsPaulo:   '5511975753441',
+  emailDados:   'dm7seguros@gmail.com',     // pedidos sobre dados (LGPD)
+  emailPaulo:   '',                          // e-mail do Paulo: recebe cópia dos avisos urgentes
+  enviarLead:   true,
+  leadEndpoint: 'https://formsubmit.co/ajax/dm7seguros@gmail.com'
+};
+
+/* Perguntas 1 a 13 pontuam: A = 10, B = 7, C = 4, D = 1 */
+const PTS=[10,7,4,1];
+const FAIXA_PCT=['Mais de 90%','De 61% a 90%','De 31% a 60%','Até 30%'];
+const Q = {
+ q1:{n:1,cat:'Ganhar',title:'Quanto da renda que sustenta sua família vem do Brasil?',opts:FAIXA_PCT},
+ q2:{n:2,cat:'Ganhar',title:'Em que moeda a sua renda normalmente entra?',opts:['100% em reais','Mais de 70% em reais','Entre 30% e 70% em reais, o restante em dólar, euro ou outra moeda','Menos de 30% em reais; a maior parte entra em moeda estrangeira']},
+ q3:{n:3,cat:'Ganhar',title:'Se o dólar subir 20% e continuar nesse patamar por alguns meses, o que acontece com o seu negócio, trabalho ou renda?',
+   hint:'Pense nos custos atrelados ao dólar mesmo que você ganhe em reais: o padeiro com o trigo dolarizado, a loja que vende produto importado e não consegue repassar o preço sem perder venda.',
+   opts:['Aperta muito: os custos sobem, não consigo repassar e a margem ou o fluxo de caixa cai','Aperta: consigo repassar só uma parte, ou perco vendas e renda real','Impacto pequeno: consigo ajustar preços ou renda sem perder muito','Não aperta: minha renda ou margem fica protegida, ou até melhora']},
+ c3:{cond:1,cat:'Câmbio',title:'Onde o câmbio mais aperta você?',multi:2,
+   opts:['Matéria-prima ou insumo dolarizado, como trigo, combustível ou componente importado','Produto importado para revenda, como eletrônicos, acessórios ou peças','Aluguel, dívida, software ou equipamento em moeda estrangeira','O cliente compra menos quando tento repassar o aumento','Meu salário ou renda não acompanha o aumento do custo de vida']},
+ q4:{n:4,cat:'Ter',title:'Quanto do seu patrimônio financeiro está no Brasil e em reais?',opts:FAIXA_PCT},
+ q5:{n:5,cat:'Ter',title:'Quanto do seu patrimônio total está preso em imóveis, empresa ou ativos no Brasil difíceis de vender rapidamente?',opts:FAIXA_PCT},
+ q6:{n:6,cat:'Ter',title:'Se o real perdesse 30% do valor, o que aconteceria com os planos da sua família?',opts:['A maioria ficaria inviável ou teria que ser cancelada','Uma parte importante teria que ser reduzida ou adiada','Ficaria mais caro, mas manteríamos os planos principais','Mudaria pouco; já temos recursos ou planos protegidos em moeda forte']},
+ q7:{n:7,cat:'Acessar e transmitir',title:'Se o acesso ao seu dinheiro no Brasil ficasse limitado por 90 dias, por quanto tempo sua família manteria o padrão com recursos fora do país?',opts:['Não tenho recursos fora ou não manteria nem um mês','Até 3 meses','De 4 a 12 meses','Mais de 12 meses']},
+ q8:{n:8,cat:'Acessar e transmitir',title:'Se a sua conta principal fosse bloqueada ou penhorada por uma decisão judicial, qual seria o seu plano B para manter os compromissos essenciais?',opts:['Não tenho plano B; praticamente tudo passa por essa conta','Tenho outra conta ou reserva no Brasil, mas duraria pouco','Tenho reservas no Brasil suficientes por alguns meses, mas nenhuma conta no exterior','Tenho conta ou reserva no exterior, acessível se eu precisar']},
+ q9:{n:9,cat:'Ganhar',title:'Quanto sua profissão, empresa ou principal fonte de renda depende de clientes, licenças, contratos ou regras do Brasil?',opts:['Praticamente tudo','A maior parte, com poucas alternativas','Uma parte; consigo me adaptar ou atender também fora do Brasil','Pouco; minha renda já vem principalmente de fora ou não depende do Brasil']},
+ q10:{n:10,cat:'Ganhar',title:'Quanto da sua renda futura depende de INSS, previdência, benefícios ou das regras tributárias atuais?',opts:FAIXA_PCT},
+ q11:{n:11,cat:'Acessar e transmitir',title:'Se você faltasse amanhã, como sua família acessaria o patrimônio?',opts:['Não sei: quase tudo dependeria de inventário no Brasil','A maior parte dependeria de inventário, mas existe alguma liquidez ou organização','Parte já está organizada e a família teria acesso rápido a recursos relevantes','A sucessão está organizada, com liquidez imediata e acesso claro para a família']},
+ q12:{n:12,cat:'Reagir',title:'Se sua família precisasse morar, estudar ou trabalhar fora do Brasil por um período, vocês teriam um caminho real?',opts:['Nenhum; nunca pensamos nisso','Só existe a ideia ou a vontade, nada concreto','Existe uma possibilidade concreta, mas ainda não está preparada','Temos documentos e condições reais para ir, se for preciso']},
+ q13:{n:13,cat:'Reagir',title:'Hoje, você já tem alguma estrutura funcionando fora do Brasil?',opts:['Não tenho','Não tenho, mas estou pesquisando ou pensando se é viável','Tenho algo pontual, mas sem uma estratégia definida','Tenho uma estrutura ativa, com objetivo definido e revisão periódica']},
+ q14:{n:14,cat:'Sua visão',title:'Se enviar dinheiro para o exterior ficasse mais difícil, mais caro ou mais restrito, quanto isso te preocuparia?',opts:['Muito: sentiria que a janela fechou para diversificar','Bastante: atrapalharia planos que já tenho ou pretendo fazer','Pouco: já tenho estrutura suficiente fora do Brasil','Nada: não pretendo enviar dinheiro para o exterior']},
+ c14:{cond:1,cat:'Sua visão',title:'Se você fosse diversificar fora do Brasil, qual seria o principal objetivo?',opts:['Proteger o patrimônio em moeda forte','Aposentadoria e renda futura','Filhos estudarem ou morarem fora','Empresa e negócios internacionais','Sucessão e acesso rápido da família','Ainda não sei']},
+ q15:{n:15,cat:'Sua visão',title:'Hoje, o que mais te preocupa quando você pensa no Brasil?',multi:2,exclusive:5,
+   opts:['O real perder valor e a inflação corroer o patrimônio','Impostos e mudanças nas regras','Insegurança jurídica: bloqueio, penhora ou processo','Sucessão: família sem acesso rápido ao patrimônio','Futuro e oportunidades dos filhos','Nenhuma preocupação relevante']},
+ c15:{cond:1,cat:'Sua visão',title:'Existe hoje alguma situação que poderia atingir diretamente suas contas ou seu patrimônio pessoal?',opts:['Sim, e isso me preocupa','Sim, mas está acompanhada e controlada','Não sei dizer','Não conheço nenhuma','Prefiro conversar sobre isso na reunião']},
+ q16:{n:16,cat:'Para terminar',title:'Depois de responder, qual frase mais combina com você?',opts:['Quero entender meu resultado e os próximos passos agora','Quero receber material e pensar com calma','Estou só pesquisando, sem prazo definido','Já tenho uma estratégia; queria apenas comparar']}
+};
+const SCORED=['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13'];
+const PILARES=[['Ganhar',['q1','q2','q3','q9','q10']],['Ter',['q4','q5','q6']],['Acessar e transmitir',['q7','q8','q11']],['Reagir',['q12','q13']]];
+
+const KEY='risco-brasil-v2';
+let A={}, step=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,step,t:Date.now()}))}catch(e){}};
+(function(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Date.now()-d.t<30*864e5){A=d.A||{};step=d.step||0}}catch(e){}})();
+const show=id=>{for(const s of ['landing','quiz','result'])$('#'+s).hidden=s!==id;window.scrollTo({top:0,behavior:'instant'})};
+
+/* resposta: índice 0..n (simples) ou lista de índices (múltipla) */
+const is=(id,...letras)=>{const v=A[id];if(v==null)return false;const L='ABCDEF';return (Array.isArray(v)?v:[v]).some(i=>letras.includes(L[i]))};
+
+/* ordem das perguntas, com as condicionais só para quem faz sentido */
+function seq(){
+  const s=['q1','q2','q3'];
+  if(is('q3','A','B')) s.push('c3');
+  s.push('q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14');
+  if(is('q14','A','B')) s.push('c14');
+  s.push('q15');
+  if(is('q8','A','B')||is('q15','C')) s.push('c15');
+  s.push('q16');
+  return s;
+}
+
+function render(){
+  const S=seq(); if(step>=S.length) step=S.length-1;
+  const id=S[step], q=Q[id]; show('quiz');
+  $('#track').innerHTML=S.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  $('#qnum').textContent=`${step+1} de ${S.length}`;
+  $('#qcat').textContent=q.cat;
+  $('#qtitle').textContent=q.title;
+  $('#qhint').textContent=q.multi?(q.hint?q.hint+' ':'')+'Escolha até duas.':(q.hint||''); $('#qhint').hidden=!$('#qhint').textContent;
+  const cur=A[id];
+  const sel=i=>q.multi?(cur||[]).includes(i):cur===i;
+  $('#opts').setAttribute('role',q.multi?'group':'radiogroup');
+  $('#opts').setAttribute('aria-labelledby','qtitle');
+  $('#opts').innerHTML=q.opts.map((o,i)=>`<button type="button" role="${q.multi?'checkbox':'radio'}" aria-checked="${sel(i)}" class="opt${q.multi?' multi':''}${sel(i)?' sel':''}" data-i="${i}">${esc(o)}</button>`).join('');
+  $('#qnext').hidden=!q.multi; $('#qnext').disabled=!(cur&&cur.length);
+  $('#qtip').textContent=q.multi?'':'Toque em uma opção para continuar';
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(q.multi){
+      let v=(A[id]||[]).slice();
+      if(v.includes(i)) v=v.filter(x=>x!==i);
+      else if(q.exclusive===i) v=[i];
+      else { v=v.filter(x=>x!==q.exclusive); if(v.length>=q.multi) v.shift(); v.push(i); }
+      A[id]=v; save(); render(); return;
+    }
+    A[id]=i; save();
+    document.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});
+    setTimeout(next,220);
+  });
+  $('#qtitle').focus({preventScroll:true});
+}
+function next(){
+  /* limpa respostas de condicionais que deixaram de valer */
+  const S=seq(); for(const c of ['c3','c14','c15']) if(!S.includes(c)) delete A[c];
+  if(step<S.length-1){step++;save();render()} else {step=0;save();showResult()}
+}
+$('#qnext').onclick=next;
+$('#back').onclick=()=>{ if(step>0){step--;save();render()} else show('landing') };
+
+/* ===== cálculo ===== */
+const pts=id=>A[id]==null?null:PTS[A[id]];
+function indice(){let s=0;for(const id of SCORED)s+=pts(id)||0;return Math.round(s/130*100)}
+function pilares(){return PILARES.map(([nome,ids])=>{const s=ids.reduce((a,id)=>a+(pts(id)||0),0);return {nome,v:Math.round(s/(10*ids.length)*100)}})}
+const FAIXAS=[
+ {ate:35, nome:'Exposição controlada', cor:'#2f7d4f', desc:'Sua vida não depende de um único cenário. O trabalho agora é manter o que já existe e revisar de tempos em tempos.'},
+ {ate:55, nome:'Atenção', cor:'#a8860b', desc:'Há proteção em alguns pontos, mas uma parte importante da sua vida ainda depende do Brasil.'},
+ {ate:75, nome:'Alta concentração no Brasil', cor:'#d0661a', desc:'Renda, patrimônio ou planos dependem em boa parte do Brasil. Uma crise por aqui pesaria bastante na sua família.'},
+ {ate:100,nome:'Dependência quase total de um único cenário', cor:'#c0392b', desc:'Quase tudo depende do que acontecer no Brasil. Vale começar pelo ponto mais exposto, sem pressa e com método.'}];
+const faixa=n=>FAIXAS.find(x=>n<=x.ate);
+const PASSO={
+ 'Ganhar':'A sua renda é o ponto mais exposto. O primeiro passo é entender quanto dela, e dos seus custos, depende do câmbio e das regras brasileiras.',
+ 'Ter':'O seu patrimônio é o ponto mais exposto: está concentrado no Brasil, em reais ou em bens difíceis de vender. O primeiro passo é ver que parte faz sentido ter em moeda forte.',
+ 'Acessar e transmitir':'O acesso ao dinheiro é o ponto mais exposto. Numa emergência, ou se você faltar, sua família teria dificuldade de chegar aos recursos. O primeiro passo é garantir liquidez e um caminho claro de acesso.',
+ 'Reagir':'A capacidade de reagir é o ponto mais exposto: hoje não existe um caminho pronto fora do Brasil. O primeiro passo é desenhar um plano B possível, mesmo que você nunca precise usá-lo.'};
+
+function perfilCambial(){
+  const r=is('q2','A','B'), ap=is('q3','A','B');
+  if(r&&ap) return 'Recebe em reais e o câmbio aperta (pior combinação)';
+  if(!r&&!ap) return 'Recebe em moeda estrangeira e o câmbio não aperta (hedge natural)';
+  if(!r&&ap) return 'Recebe em moeda estrangeira, mas o câmbio aperta';
+  return 'Recebe em reais e o câmbio não aperta (exposição indireta baixa)';
+}
+function marcas(){
+  const m=[];
+  if(is('q11','A','B')) m.push(is('q7','A','B')?'life-check-out (gatilho forte: 7 e 11 em A/B)':'life-check-out');
+  if(is('q14','A','B')&&is('q13','A','B')) m.push('urgencia-internacional');
+  if(is('q14','A','B')&&is('q13','C','D')) m.push('ampliar-estrutura');
+  if(is('q14','D')) m.push('nao-forcar-internacional');
+  if(is('q8','A','B')||is('c15','A')) m.push('risco-juridico');
+  if(is('c15','E')) m.push('risco-juridico + quer-reuniao');
+  if(is('q2','A','B')&&is('q3','A','B')) m.push('margem-cambio');
+  return m;
+}
+const urgente=()=>is('c15','E');
+const querLCO=()=>is('q11','A','B');
+
+function showResult(){
+  const n=indice(), f=faixa(n), P=pilares(), top=P.reduce((a,b)=>b.v>a.v?b:a);
+  const margem=is('q2','A','B')&&is('q3','A','B');
+  const passo=n<=35?'Sua vida já não depende de um único cenário. O próximo passo é revisar a estrutura uma vez por ano, ou sempre que algo mudar na família, na renda ou nas regras.':margem&&top.nome==='Ganhar'?'O câmbio é o seu ponto mais sensível: você recebe em reais e os custos sobem com o dólar. O primeiro passo é olhar o fluxo de caixa, antes mesmo do patrimônio.':PASSO[top.nome];
+  const msgWhats=encodeURIComponent(`Olá, Dione! Fiz a Calculadora Risco Brasil (índice ${n}) e quero conversar sobre o meu resultado.`);
+  $('#result').innerHTML=`
+    <div class="res-head">
+      <div>
+        <span class="kicker">Seu resultado</span>
+        <h1>Seu índice: <em class="faixa" style="color:${f.cor}">${esc(f.nome.charAt(0).toLowerCase()+f.nome.slice(1))}</em>.</h1>
+        <p class="faixa-desc" style="color:${f.cor}">${esc(f.desc)}</p>
+        <p>O índice vai de 10 a 100. Quanto maior, mais a sua vida depende de um único cenário: o Brasil.</p>
+      </div>
+      <div class="score">
+        <div class="lbl">Índice de Exposição</div>
+        <div class="val">${n}<small> / 100</small></div>
+        <div class="scale"><b style="left:calc(${(n-10)/90*100}% - 1px)"></b></div>
+        <div class="scale-l"><span>10</span><span>35</span><span>55</span><span>75</span><span>100</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Os quatro pilares</h2>
+      <div style="margin-top:14px">${P.map(p=>`<div class="pill${p===top?' top-p':''}"><b>${esc(p.nome)}</b><span class="bar${p===top?' top-b':''}"><i style="width:${p.v}%"></i></span><span>${p.v}</span></div>`).join('')}</div>
+      <div class="next"><h3>Seu próximo passo</h3><p>${esc(passo)}</p></div>
+    </div>
+
+    ${querLCO()&&!urgente()?`
+    <div class="lco">
+      <div>
+        <span class="kicker"><img src="assets/lco-emblema.png" alt="">Life Check Out</span>
+        <h2>Quando você faltar, sua família sabe qual é o primeiro passo?</h2>
+        <p>Pelas suas respostas, hoje quase tudo passaria por um inventário, sem um mapa do que existe e de quem procurar. O Life Check Out organiza isso com você em até duas reuniões, e a família recebe um guia.</p>
+        <div class="acts"><a class="btn btn-gold" href="${esc(CONFIG.lcoUrl)}">Conhecer o Life Check Out</a></div>
+      </div>
+      <ul>
+        <li><b>Mapa da família</b>Bens, contas, seguros, contratos e as pessoas a procurar.</li>
+        <li><b>Orientações</b>O que fazer primeiro, em que ordem e com quem falar.</li>
+        <li><b>Guia</b>Um documento para a família, para manter atualizado.</li>
+      </ul>
+    </div>`:''}
+
+    <div class="sec">
+      <h2>${urgente()?'Vamos marcar a sua reunião':is('q16','B')?'Quer receber o material?':'Quer conversar sobre o resultado?'}</h2>
+      <p>${urgente()?'Você preferiu falar sobre isso pessoalmente. Deixe seu contato e o Paulo Freitas chama você ainda hoje, em dia útil, para marcar a reunião.':'Deixe seu contato e diga como prefere ser chamado. Se preferir, fale direto pelo WhatsApp.'}</p>
+      <form id="cform" novalidate style="margin-top:18px;max-width:520px">
+        <label class="field"><span>Nome</span><input id="cname" autocomplete="name" maxlength="80"></label>
+        <label class="field"><span>WhatsApp com DDD</span><input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" maxlength="20"></label>
+        <label class="field"><span>E-mail <em>(opcional)</em></span><input id="cemail" type="email" autocomplete="email" maxlength="120"></label>
+        <span class="field"><span>Prefiro ser chamado por</span></span>
+        <div class="radios"><label><input type="radio" name="canal" value="WhatsApp" checked>WhatsApp</label><label><input type="radio" name="canal" value="E-mail">E-mail</label></div>
+        ${querLCO()?'<label class="consent"><input type="checkbox" id="cmat"><span>Quero receber o material "Quando você faltar, sua família sabe qual é o primeiro passo?"</span></label>':''}
+        <label class="consent"><input type="checkbox" id="cconsent"><span>${urgente()?'Autorizo Paulo Freitas e Dione Masella a usar meus dados e respostas para entrar em contato comigo e marcar uma reunião.':'Autorizo Dione Masella a usar meus dados e respostas para analisar meu caso e entrar em contato comigo.'} <button type="button" class="txtbtn" id="privacy1" style="font-size:13px;padding:0">Como meus dados são usados</button></span></label>
+        <div class="err" id="cerr" role="alert"></div>
+        <button class="btn btn-gold" type="submit" style="width:100%">${urgente()?'Quero marcar a reunião':'Enviar'}</button>
+      </form>
+      <div id="cok" hidden></div>
+      <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+        ${urgente()?`<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsPaulo}?text=${encodeURIComponent('Olá, Paulo! Fiz a Calculadora Risco Brasil e quero marcar uma reunião.')}">Falar com o Paulo pelo WhatsApp</a>`
+          :`<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsDione}?text=${msgWhats}">Falar com a Dione pelo WhatsApp</a>`}
+        <button class="btn btn-line" id="print">Salvar em PDF</button>
+      </div>
+    </div>
+
+    <p class="close">Não é sobre sair do Brasil. É sobre não depender de um único cenário para sua família ficar bem.</p>
+
+    <details class="method">
+      <summary>Como o índice é calculado</summary>
+      <p>As perguntas 1 a 13 valem de 1 a 10 pontos cada: a resposta mais exposta vale 10 e a mais protegida vale 1. O índice é a soma dividida por 130, vezes 100, e vai de 10 a 100. Faixas: até 35, exposição controlada; de 36 a 55, atenção; de 56 a 75, alta concentração no Brasil; acima de 75, dependência quase total de um único cenário. Os pilares usam a mesma conta com as suas perguntas: Ganhar (1, 2, 3, 9 e 10), Ter (4, 5 e 6), Acessar e transmitir (7, 8 e 11) e Reagir (12 e 13). As perguntas 14 a 16 não entram no índice.</p>
+    </details>
+    <p style="margin-top:18px"><button class="txtbtn" id="redo">Refazer a calculadora</button></p>`;
+  show('result');
+  $('#print').onclick=()=>window.print();
+  $('#redo').onclick=()=>{A={};step=0;save();show('landing')};
+  $('#privacy1').onclick=()=>$('#pdlg').showModal();
+  $('#cform').onsubmit=enviar;
+}
+
+function resumo(){
+  const L='ABCDEF', S=seq();
+  return S.map(id=>{const q=Q[id],v=A[id];const r=v==null?'—':(Array.isArray(v)?v:[v]).map(i=>L[i]+') '+q.opts[i]).join(' | ');return `${q.n?q.n:'Condicional'}. ${q.title}\n   ${r}`}).join('\n');
+}
+async function enviar(e){
+  e.preventDefault();
+  const name=$('#cname').value.trim(), phone=$('#cphone').value.trim(), email=$('#cemail').value.trim(), d=phone.replace(/\D/g,'');
+  const canal=(document.querySelector('input[name=canal]:checked')||{}).value||'WhatsApp';
+  const err=m=>{$('#cerr').textContent=m};
+  if(!name) return err('Informe seu nome.');
+  if(d.length<10||d.length>13) return err('Informe seu WhatsApp com DDD.');
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Confira o e-mail ou deixe o campo em branco.');
+  if(canal==='E-mail'&&!email) return err('Para ser chamado por e-mail, informe o e-mail.');
+  if(!$('#cconsent').checked) return err('Para enviar, marque a autorização.');
+  err('');
+  const n=indice(), P=pilares(), top=P.reduce((a,b)=>b.v>a.v?b:a), M=marcas();
+  const mat=!!($('#cmat')&&$('#cmat').checked);
+  const corpo={
+    Nome:name, WhatsApp:phone, 'E-mail':email||'não informado', 'Canal preferido':canal,
+    'Índice':`${n}/100 (${faixa(n).nome})`, 'Pilar mais exposto':`${top.nome} (${top.v})`,
+    Pilares:P.map(p=>`${p.nome}: ${p.v}`).join(' · '),
+    'Perfil cambial':perfilCambial(), 'Marcações':M.join(', ')||'nenhuma',
+    'Material Life Check Out':mat?'SIM, quer receber':'não pediu',
+    'Momento (pergunta 16)':A.q16!=null?Q.q16.opts[A.q16]:'—',
+    Respostas:resumo(),
+    _subject:(urgente()?'[URGENTE: Paulo marcar reunião hoje] ':'')+(mat?'[Material LCO] ':'')+'Calculadora Risco Brasil: '+name,
+    _template:'table', _captcha:'false'
+  };
+  if(urgente()&&CONFIG.emailPaulo) corpo._cc=CONFIG.emailPaulo;
+  const btn=$('#cform button[type=submit]'); btn.disabled=true; btn.textContent='Enviando...';
+  let ok=!CONFIG.enviarLead;
+  if(CONFIG.enviarLead){try{const r=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(corpo)});ok=r.ok}catch(x){ok=false}}
+  $('#cform').hidden=true; $('#cok').hidden=false;
+  $('#cok').innerHTML=ok
+    ? `<div class="ok-msg"><p>Recebido, ${esc(name.split(' ')[0])}. ${urgente()?'O Paulo vai chamar você':'A Dione vai chamar você'} pelo ${esc(canal==='E-mail'?'e-mail':'WhatsApp')}.</p></div>`
+    : `<div class="ok-msg"><p>Não conseguimos enviar agora. Toque no botão do WhatsApp abaixo para falar direto com ${urgente()?'o Paulo':'a Dione'}.</p></div>`;
+}
+
+$('#start').onclick=()=>{render()};
+$('#home').onclick=e=>{e.preventDefault();show('landing')};
+$('#privacy2').onclick=()=>$('#pdlg').showModal();
+$('#pmail').textContent=CONFIG.emailDados;
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
