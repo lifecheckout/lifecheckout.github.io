@@ -277,8 +277,8 @@ dialog p{font-size:14px;margin-bottom:10px}
 /* ===== CONFIGURAÇÃO ===== */
 const CONFIG = {
   lcoUrl:       'https://lifecheckout.github.io/',
-  whatsDione:   '5511997503316',
-  whatsPaulo:   '5511975753441',
+  whatsDione:   '5511966202775',   // celular do escritório (secretária)
+  whatsPaulo:   '5511966202775',
   emailDados:   'dm7seguros@gmail.com',     // pedidos sobre dados (LGPD)
   emailPaulo:   '',                          // e-mail do Paulo: recebe cópia dos avisos urgentes
   enviarLead:   true,
@@ -418,7 +418,7 @@ function showResult(){
   const n=indice(), f=faixa(n), P=pilares(), top=P.reduce((a,b)=>b.v>a.v?b:a);
   const margem=is('q2','A','B')&&is('q3','A','B');
   const passo=n<=35?'Sua vida já não depende de um único cenário. O próximo passo é revisar a estrutura uma vez por ano, ou sempre que algo mudar na família, na renda ou nas regras.':margem&&top.nome==='Ganhar'?'O câmbio é o seu ponto mais sensível: você recebe em reais e os custos sobem com o dólar. O primeiro passo é olhar o fluxo de caixa, antes mesmo do patrimônio.':PASSO[top.nome];
-  const msgWhats=encodeURIComponent(`Olá, Dione! Fiz a Calculadora Risco Brasil (índice ${n}) e quero conversar sobre o meu resultado.`);
+  const msgWhats=encodeURIComponent(`Olá! Fiz a Calculadora Risco Brasil (índice ${n}) e quero conversar sobre o meu resultado.`);
   $('#result').innerHTML=`
     <div class="res-head">
       <div>
@@ -472,8 +472,8 @@ function showResult(){
       </form>
       <div id="cok" hidden></div>
       <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
-        ${urgente()?`<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsPaulo}?text=${encodeURIComponent('Olá, Paulo! Fiz a Calculadora Risco Brasil e quero marcar uma reunião.')}">Falar com o Paulo pelo WhatsApp</a>`
-          :`<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsDione}?text=${msgWhats}">Falar com a Dione pelo WhatsApp</a>`}
+        ${urgente()?`<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsPaulo}?text=${encodeURIComponent('Olá! Fiz a Calculadora Risco Brasil e quero marcar uma reunião com o Paulo.')}">Marcar pelo WhatsApp</a>`
+          :`<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsDione}?text=${msgWhats}">Falar pelo WhatsApp</a>`}
         <button class="btn btn-line" id="print">Salvar em PDF</button>
       </div>
     </div>
@@ -527,7 +527,7 @@ async function enviar(e){
   $('#cform').hidden=true; $('#cok').hidden=false;
   $('#cok').innerHTML=ok
     ? `<div class="ok-msg"><p>Recebido, ${esc(name.split(' ')[0])}. ${urgente()?'O Paulo vai chamar você':'A Dione vai chamar você'} pelo ${esc(canal==='E-mail'?'e-mail':'WhatsApp')}.</p></div>`
-    : `<div class="ok-msg"><p>Não conseguimos enviar agora. Toque no botão do WhatsApp abaixo para falar direto com ${urgente()?'o Paulo':'a Dione'}.</p></div>`;
+    : `<div class="ok-msg"><p>Não conseguimos enviar agora. Toque no botão do WhatsApp abaixo para falar com a gente.</p></div>`;
 }
 
 $('#start').onclick=()=>{render()};

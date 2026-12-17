@@ -56,7 +56,7 @@ const AGENDAS = {
   paulo: ''    // agenda que o Paulo já tem
 };
 // Sem agenda ligada, o botão abre o WhatsApp da pessoa para combinar o horário
-const WHATS = { dione: '5511997503316', paulo: '5511975753441' };
+const WHATS = { dione: '5511966202775', paulo: '5511966202775' }; // celular do escritório (secretária)
 (function(){
   const box=document.getElementById('agenda');
   const nomes={dione:'da Dione',paulo:'do Paulo'};
@@ -66,7 +66,7 @@ const WHATS = { dione: '5511997503316', paulo: '5511975753441' };
     box.style.display='block';
     box.innerHTML = url
       ? '<iframe src="'+url+'" title="Agenda '+nomes[q]+'" loading="lazy"></iframe><br><a class="abrir" href="'+url+'" target="_blank" rel="noopener">Abrir a agenda '+nomes[q]+' em outra aba</a>'
-      : (WHATS[q] ? '<p>Combine o melhor horário direto com '+(q==='dione'?'a Dione':'o Paulo')+':</p><br><a class="botao" href="https://wa.me/'+WHATS[q]+'?text='+encodeURIComponent('Olá! Já fiz o pagamento do Life Check Out e quero marcar a minha primeira reunião.')+'" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>' : '<p class="vazio">A agenda '+nomes[q]+' ainda vai ser ligada aqui.</p>');
+      : (WHATS[q] ? '<p>Combine o melhor horário com '+(q==='dione'?'a Dione':'o Paulo')+' pelo WhatsApp do escritório:</p><br><a class="botao" href="https://wa.me/'+WHATS[q]+'?text='+encodeURIComponent('Olá! Já fiz o pagamento do Life Check Out e quero marcar a minha primeira reunião com '+(q==='dione'?'a Dione.':'o Paulo.'))+'" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>' : '<p class="vazio">A agenda '+nomes[q]+' ainda vai ser ligada aqui.</p>');
     box.scrollIntoView({behavior:'smooth',block:'start'});
   }));
 })();

@@ -372,14 +372,12 @@ body:not(.rascunho) .faixa-rascunho{display:none}
         <h3>Dione Masella</h3>
         <div class="cargo">Advogada e Financial Advisor</div>
         <p>Atua no mercado financeiro e no direito há mais de 10 anos. Com vasta experiência jurídica, é responsável pelas ferramentas do planejamento sucessório (testamento, doação, holding, offshore, trust, fundo exclusivo, condomínio e fundação) e está à frente dos investimentos internacionais e das operações de Real Estate na Flórida e em Portugal.</p>
-        <a class="falar" id="falar-dione" href="#">Conversar com a Dione</a>
       </div>
       <div class="pessoa">
         <img class="foto" src="assets/paulo.jpg" alt="Paulo Freitas">
         <h3>Paulo Freitas</h3>
         <div class="cargo">Wealth Planner</div>
         <p>Com mais de 10 anos de experiência em planejamento financeiro pessoal e proteção financeira, está à frente das operações de seguros de vida, previdência privada e investimentos no Brasil. Também é responsável por encontrar e filtrar investimentos, soluções financeiras e de sucessão patrimonial ao redor do mundo, de acordo com o perfil de cada cliente. Também atua como conselheiro consultivo empresarial.</p>
-        <a class="falar" id="falar-paulo" href="#">Conversar com o Paulo</a>
       </div>
     </div>
   </div>
@@ -427,7 +425,7 @@ body:not(.rascunho) .faixa-rascunho{display:none}
     <p class="cita">Organize hoje o que a sua família vai precisar amanhã.</p>
     <div class="acoes">
       <a class="btn btn-ouro" href="#investimento">Quero o meu Life Check Out</a>
-      <a class="btn btn-linha" id="btn-whats" href="#">Tirar uma dúvida no WhatsApp</a>
+      <a class="btn btn-linha" id="btn-whats" href="#">Entre em contato</a>
     </div>
   </div>
 </section>
@@ -459,10 +457,9 @@ const CONFIG = {
   pixNome: '',           // nome do favorecido como está no banco (até 25 letras, sem acento)
   pixCidade: '',         // cidade do favorecido (até 15 letras, sem acento)
   linkCartao: '',        // link de pagamento da InfinitePay (cartão, até 3x)
-  whatsappDione: '5511997503316',     // só números, com 55 e DDD
-  whatsappPaulo: '5511975753441',
+  whatsappContato: '5511966202775',   // celular do escritório (secretária), só números, com 55 e DDD
   mensagemWhats: 'Olá! Vim pela página do Life Check Out e tenho uma dúvida.',
-  mensagemComprovante: 'Olá, Dione! Acabei de fazer o Pix do Life Check Out. Segue o comprovante.'
+  mensagemComprovante: 'Olá! Acabei de fazer o Pix do Life Check Out. Segue o comprovante.'
 };
 (function(){
   if (CONFIG.rascunho) document.body.classList.add('rascunho');
@@ -470,17 +467,15 @@ const CONFIG = {
   const wa=(n,m)=>n?'https://wa.me/'+n+'?text='+encodeURIComponent(m):'';
   const liga=(id,url)=>{const a=document.getElementById(id);if(!a)return;if(url){a.href=url;a.target='_blank';a.rel='noopener';}else{a.removeAttribute('href');a.style.display='none';}};
   liga('btn-cartao', CONFIG.linkCartao);
-  liga('falar-dione', wa(CONFIG.whatsappDione,CONFIG.mensagemWhats));
-  liga('falar-paulo', wa(CONFIG.whatsappPaulo,CONFIG.mensagemWhats));
-  liga('btn-whats', wa(CONFIG.whatsappDione,CONFIG.mensagemWhats));
-  liga('pix-comprovante', wa(CONFIG.whatsappDione,CONFIG.mensagemComprovante));
+  liga('btn-whats', wa(CONFIG.whatsappContato,CONFIG.mensagemWhats));
+  liga('pix-comprovante', wa(CONFIG.whatsappContato,CONFIG.mensagemComprovante));
   // Pix copia e cola (BR Code estático com valor)
   const tira=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
   const campo=(id,v)=>id+String(v.length).padStart(2,'0')+v;
   const crc=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}return c.toString(16).toUpperCase().padStart(4,'0');};
   const brcode=()=>{const p=campo('00','01')+campo('26',campo('00','br.gov.bcb.pix')+campo('01',CONFIG.chavePix))+campo('52','0000')+campo('53','986')+campo('54',CONFIG.valor)+campo('58','BR')+campo('59',tira(CONFIG.pixNome).slice(0,25))+campo('60',tira(CONFIG.pixCidade).slice(0,15))+campo('62',campo('05','LCO'))+'6304';return p+crc(p);};
   // Plano B: sem Pix e sem cartão, a contratação vai para o WhatsApp da Dione
-  if(!CONFIG.chavePix && !CONFIG.linkCartao && CONFIG.whatsappDione){const c=document.getElementById('btn-contratar');c.href=wa(CONFIG.whatsappDione,'Olá, Dione! Vim pela página e quero contratar o Life Check Out.');c.target='_blank';c.rel='noopener';c.style.display='';const tp=document.getElementById('txt-parcelas');tp.textContent='Pix à vista, ou cartão em até 3x sem juros (de 4x a 6x, com juros do cartão). A Dione te passa o pagamento pelo WhatsApp.';document.querySelector('.depois').lastChild.textContent=' Depois do pagamento, você escolhe com quem quer conversar, Dione ou Paulo, e marca o horário.';}
+  if(!CONFIG.chavePix && !CONFIG.linkCartao && CONFIG.whatsappContato){const c=document.getElementById('btn-contratar');c.href=wa(CONFIG.whatsappContato,'Olá! Vim pela página e quero contratar o Life Check Out.');c.target='_blank';c.rel='noopener';c.style.display='';const tp=document.getElementById('txt-parcelas');tp.textContent='Pix à vista, ou cartão em até 3x sem juros (de 4x a 6x, com juros do cartão). O pagamento é combinado pelo WhatsApp.';document.querySelector('.depois').lastChild.textContent=' Depois do pagamento, você escolhe com quem quer conversar, Dione ou Paulo, e marca o horário.';}
   const bPix=document.getElementById('btn-pix'), dlg=document.getElementById('pix');
   if(!CONFIG.chavePix){bPix.style.display='none';}
   else{
